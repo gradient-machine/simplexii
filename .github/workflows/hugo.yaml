@@ -22,13 +22,16 @@ jobs:
         with:
           submodules: recursive
           fetch-depth: 0
+      - name: Setup Pages
+        id: pages
+        uses: actions/configure-pages@v5
       - name: Setup Hugo
         uses: peaceiris/actions-hugo@v2
         with:
           hugo-version: 'extended_0.156.0'
           extended: true
       - name: Build
-        run: hugo build --source ./simplexii --gc --minify
+        run: hugo build --source ./simplexii --gc --minify --baseURL "${{ steps.pages.outputs.base_url }}"
         env:
           TZ: UTC
       - name: Upload artifact
