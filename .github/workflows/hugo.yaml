@@ -32,14 +32,18 @@ jobs:
       - name: Install Hugo Extended
         run: |
           hugo_version="0.156.0"
-          curl -sL "https://github.com/gohugoio/hugo/releases/download/v${hugo_version}/hugo_extended_${hugo_version}_linux-amd64.tar.gz" | tar -xz -C $HOME
-          echo "$HOME" >> $GITHUB_PATH
+          mkdir -p "${HOME}/.local/hugo"
+          curl -sL "https://github.com/gohugoio/hugo/releases/download/v${hugo_version}/hugo_extended_${hugo_version}_linux-amd64.tar.gz" \
+            | tar -xz -C "${HOME}/.local/hugo"
+          echo "${HOME}/.local/hugo" >> "${GITHUB_PATH}"
+          hugo version
+          echo "Hugo installed successfully"
       - name: Build
         run: |
-          hugo --source ./simplexii \
+          hugo build \
+            --source ./simplexii \
             --gc \
-            --minify \
-            --baseURL "${{ steps.pages.outputs.base_url }}"
+            --minify
         env:
           TZ: UTC
       - name: Upload artifact
