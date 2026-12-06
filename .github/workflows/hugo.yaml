@@ -35,7 +35,11 @@ jobs:
           curl -sL "https://github.com/gohugoio/hugo/releases/download/v${hugo_version}/hugo_extended_${hugo_version}_linux-amd64.tar.gz" | tar -xz -C $HOME
           echo "$HOME" >> $GITHUB_PATH
       - name: Build
-        run: hugo --source ./simplexii --minify --gc --baseURL "${{ steps.pages.outputs.base_url }}/"
+        run: |
+          hugo --source ./simplexii \
+            --gc \
+            --minify \
+            --baseURL "${{ steps.pages.outputs.base_url }}/"
         env:
           TZ: UTC
       - name: Upload artifact
