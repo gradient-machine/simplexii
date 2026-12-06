@@ -22,16 +22,13 @@ jobs:
         with:
           submodules: recursive
           fetch-depth: 0
-      - name: Setup Pages
-        id: pages
-        uses: actions/configure-pages@v5
-      - name: Install Hugo Extended
-        uses: crazy-max/ghaction-hugo@v13
+      - name: Setup Hugo
+        uses: peaceiris/actions-hugo@v2
         with:
           hugo-version: 'extended_0.156.0'
-          enable-submodules: true
+          extended: true
       - name: Build
-        run: hugo --source ./simplexii --gc --minify
+        run: hugo build --source ./simplexii --gc --minify
         env:
           TZ: UTC
       - name: Upload artifact
