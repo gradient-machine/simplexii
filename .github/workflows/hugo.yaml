@@ -25,13 +25,17 @@ jobs:
       - name: Setup Pages
         id: pages
         uses: actions/configure-pages@v5
-      - name: Setup Hugo
-        uses: peaceiris/actions-hugo@v2
-        with:
-          hugo-version: 'extended_0.156.0'
-          extended: true
+      - name: Install Hugo Extended
+        run: |
+          hugo_version="0.156.0"
+          mkdir -p "${HOME}/.local/hugo"
+          curl -sL "https://github.com/gohugoio/hugo/releases/download/v${hugo_version}/hugo_extended_${hugo_version}_linux-amd64.tar.gz" \
+            | tar -xz -C "${HOME}/.local/hugo" --strip-components=1
+          echo "${HOME}/.local/hugo" >> "${GITHUB_PATH}"
+          hugo version
+          echo "Hugo installed successfully"
       - name: Build
-        run: hugo build --source ./simplexii --gc --minify --baseURL "${{ steps.pages.outputs.base_url }}"
+        run: hugo build --source ./simplexii --gc --minify
         env:
           TZ: UTC
       - name: Upload artifact
