@@ -39,7 +39,7 @@ jobs:
           hugo --source ./simplexii \
             --gc \
             --minify \
-            --baseURL "${{ steps.pages.outputs.base_url }}/"
+            --baseURL "${{ steps.pages.outputs.base_url }}"
         env:
           TZ: UTC
       - name: Upload artifact
