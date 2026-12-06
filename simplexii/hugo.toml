@@ -42,12 +42,11 @@ theme = 'simplexii'
 [markup]
   [markup.goldmark]
     [markup.goldmark.extensions]
+      definitionList = true
+      taskList = true
+      footnote = true
+      smartypants = true
       passthrough = { enable = true, delimiters = { block = [['$$', '$$']], inline = [['$', '$']] } }
-      smartypants = { enable = true }
-      footnote = { enable = true }
-      definitionList = { enable = true }
-      taskList = { enable = true }
-      codeBlock = { enable = true }
     [markup.goldmark.renderer]
       unsafe = true
 
