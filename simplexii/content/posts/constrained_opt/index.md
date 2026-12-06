@@ -1,7 +1,12 @@
 +++
-date = '2026-03-06T05:06:19Z'
+title = "Constrained Optimization"
+date = 2026-03-06T05:06:19Z
 draft = false
-title = 'Constrained Optimization'
+description = "Mathematical foundations of constrained optimization problems and solutions"
+tags = ["optimization", "numerical-methods", "mathematics", "lagrange-multipliers"]
+categories = ["Mathematics"]
+keywords = ["optimization", "constraints", "lagrange", "numerical-optimization"]
+math = true
 +++
 
 ## Formulation

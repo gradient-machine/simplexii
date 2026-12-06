@@ -1,0 +1,29 @@
+# theme.toml
+
+# Theme name
+name = "simplexii"
+
+# Theme version
+version = "0.1.0"
+
+# Theme minimum Hugo version
+min_hugo_version = "0.100.0"
+
+# Theme author
+[author]
+name = "Gradient Machine"
+homepage = "https://gradient-machine.github.io/simplexii/"
+
+# Theme documentation
+[docs]
+homepage = "https://gradient-machine.github.io/simplexii/"
+readme = "README.md"
+
+# Feature tags
+[feature]
+tags = ["math", "equations", "katex", "syntax-highlighting", "technical", "academic", "ai", "ml"]
+
+# Hide theme selector in admin
+[privacy]
+[privacy.simplexii]
+# Theme-specific privacy settings

@@ -1,0 +1,9 @@
+[[type.map]]
+name = "post"
+weight = 1
+group = "posts"
+
+[[section.map]]
+name = "posts"
+weight = 1
+group = "posts"

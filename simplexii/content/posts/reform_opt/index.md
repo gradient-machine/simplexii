@@ -1,7 +1,12 @@
 +++
-date = '2026-03-07T15:18:45Z'
+title = "Reformulation Techniques in Optimization"
+date = 2026-03-07T15:18:45Z
 draft = false
-title = 'Reformulation Techniques in Optimization'
+description = "Techniques for transforming non-smooth optimization problems into smooth formulations"
+tags = ["optimization", "reformulation", "non-smooth", "mathematics"]
+categories = ["Mathematics"]
+keywords = ["optimization", "reformulation", "non-smooth-functions", "numerical-methods"]
+math = true
 +++
 
 ## The motivation

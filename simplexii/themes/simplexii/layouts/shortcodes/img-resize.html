@@ -1,0 +1,16 @@
+{{/*
+Image resize shortcode
+Usage: {{< img-resize src="image.png" display_width="60%" title="Title" caption="Caption" >}}
+*/}}
+
+<figure class="img-resizable">
+    <img src="{{ .Get "src" }}"
+         style="max-width: {{ .Get "display_width" | default "100%" }}; height: auto;"
+         alt="{{ .Get "title" | default "" }}">
+    {{ if .Get "title" }}
+    <figcaption class="figure-title">{{ .Get "title" }}</figcaption>
+    {{ end }}
+    {{ if .Get "caption" }}
+    <figcaption class="figure-caption">{{ .Get "caption" }}</figcaption>
+    {{ end }}
+</figure>

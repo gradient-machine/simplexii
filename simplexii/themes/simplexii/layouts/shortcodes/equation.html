@@ -1,0 +1,29 @@
+{{/*
+Equation shortcode for rendered equations
+Usage: {{< equation id="eq-label" >}}
+
+$$
+your equation here
+$$
+{{< /equation >}}
+*/}}
+
+<div class="math-display" id="{{ .Get "id" }}">
+    {{ .Inner | markdownify | safeHTML }}
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const mathElements = document.querySelectorAll('.math-display');
+    mathElements.forEach(function(el) {
+        try {
+            katex.render(el.textContent, el, {
+                displayMode: true,
+                throwOnError: false
+            });
+        } catch(e) {
+            console.error('KaTeX rendering error:', e);
+        }
+    });
+});
+</script>

@@ -1,23 +1,59 @@
 baseURL = 'https://gradient-machine.github.io/simplexii/'
 languageCode = 'en-us'
-title = 'Notes and Thoughts'
-theme = 'ananke'
+title = 'Simplexii Notes'
+theme = 'simplexii'
 
 [caches]
   [caches.images]
     dir = ':cacheDir/images'
 
 [params]
-  custom_css = ["css/custom.css"]
+  # Site configuration for technical/AI content
+  author = "Gradient Machine"
+  description = "Notes on Computing Science, Mathematics, and AI"
 
-  background_color_class = "bg-blue"
+  # Typography settings for mathematical content
+  [params.typography]
+    body_font = "Inter, system-ui, sans-serif"
+    heading_font = "Inter, system-ui, sans-serif"
+    mono_font = "JetBrains Mono, Fira Code, Consolas, monospace"
+    line_height = 1.6
+    heading_line_height = 1.2
 
-  # mw7 is default (~768px). 
-  # mw8 is ~1024px, mw9 is ~1536px.
-  # "center" keeps it aligned in the middle.
-  body_classes = "mw9 center"
+  # Syntax highlighting
+  [params.highlighting]
+    style = "github-dark"
+    tab_width = 4
+    wrap_code = true
+
+  # Math rendering
+  [params.math]
+    renderer = "katex"
+    inline_delimiters = ["$", "$$"]
+
+  # Layout preferences
+  [params.layout]
+    max_width = "80ch"
+    sidebar_desktop = true
+    sidebar_mobile = false
+    dark_mode = true
+    accent_color = "#2563eb"  # Blue-600 for professional look
 
 [markup]
   [markup.goldmark]
     [markup.goldmark.extensions]
       passthrough = { enable = true, delimiters = { block = [['$$', '$$']], inline = [['$', '$']] } }
+      smartypants = { enable = true }
+      footnote = { enable = true }
+      definitionList = { enable = true }
+      taskList = { enable = true }
+      codeBlock = { enable = true }
+    [markup.goldmark.renderer]
+      unsafe = true
+
+[security]
+  [security.exec]
+    allow = ['{{%<*.*%>}}', '{{< <*>}}>']
+
+[build]
+  writeStats = true

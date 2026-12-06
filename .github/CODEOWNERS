@@ -1,0 +1,17 @@
+# Code owners for simplexii repository
+# Files matching patterns will automatically request review from listed owners
+
+# Theme files
+themes/simplexii/ @gradient-machine
+
+# Content files - mathematics
+content/posts/mathematics/ @gradient-machine
+
+# Content files - AI
+content/posts/artificial-intelligence/ @gradient-machine
+
+# Content files - computing-science
+content/posts/computing-science/ @gradient-machine
+
+# Configuration
+hugo.toml @gradient-machine
